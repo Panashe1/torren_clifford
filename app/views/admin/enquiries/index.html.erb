@@ -1,0 +1,26 @@
+<% content_for :title, "Enquiries — Admin" %>
+
+<div class="admin-page">
+  <h1>Enquiries <span class="admin-count"><%= @enquiries.size %></span></h1>
+
+  <% if @enquiries.any? %>
+    <% @enquiries.each do |enquiry| %>
+      <article class="admin-enquiry">
+        <header class="admin-enquiry-head">
+          <span class="admin-enquiry-subject"><%= enquiry.display_subject %></span>
+          <time class="admin-enquiry-date"><%= enquiry.created_at.strftime("%d %b %Y, %-I:%M %p") %></time>
+        </header>
+
+        <div class="admin-enquiry-from">
+          <%= enquiry.name %> —
+          <%= mail_to enquiry.email, enquiry.email,
+                      subject: "Re: #{enquiry.display_subject}" %>
+        </div>
+
+        <div class="admin-enquiry-body"><%= enquiry.message %></div>
+      </article>
+    <% end %>
+  <% else %>
+    <p class="admin-empty">No enquiries yet.</p>
+  <% end %>
+</div>

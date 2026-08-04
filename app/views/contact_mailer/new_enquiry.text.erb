@@ -1,0 +1,14 @@
+NEW ENQUIRY — torrenclifford.com
+
+Name:     <%= @enquiry.name %>
+Email:    <%= @enquiry.email %>
+Subject:  <%= @enquiry.display_subject %>
+Received: <%= @enquiry.created_at&.strftime("%d %b %Y, %-I:%M %p") %>
+
+---
+
+<%= @enquiry.message %>
+
+---
+
+Reply directly to this email to respond to <%= @enquiry.name %>.

@@ -10,6 +10,16 @@ class Rack::Attack
     req.ip if req.post? && req.path =~ %r{/(login|sessions|checkout|payments)}
   end
 
+  # Contact form: a real person sends a handful of enquiries at most.
+  # Short window blocks bursts; long window blocks slow drip spam.
+  throttle("contact/ip/short", limit: 3,  period: 1.minute) do |req|
+    req.ip if req.post? && req.path == "/contact"
+  end
+
+  throttle("contact/ip/daily", limit: 20, period: 1.day) do |req|
+    req.ip if req.post? && req.path == "/contact"
+  end
+
   # Return a friendly 429 when throttled
   self.throttled_responder = lambda do |_env|
     [429, { "Content-Type" => "text/plain" }, ["Too many requests. Please retry later.\n"]]

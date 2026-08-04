@@ -4,8 +4,8 @@ source "https://rubygems.org"
 gem "rails", "~> 7.2.3"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
 gem "propshaft"
-# Use sqlite3 as the database for Active Record
-gem "sqlite3", ">= 1.4"
+# Use PostgreSQL as the database for Active Record
+gem "pg", "~> 1.5"
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
 # Use JavaScript with ESM import maps [https://github.com/rails/importmap-rails]
@@ -18,6 +18,8 @@ gem "stimulus-rails"
 gem "jbuilder"
 # Generate resized image variants for Active Storage [https://github.com/janko/image_processing]
 gem "image_processing", ">= 1.2"
+# S3-compatible object storage for Active Storage (AWS S3, Cloudflare R2)
+gem "aws-sdk-s3", require: false
 gem "rack-attack"        # rate limiting / brute-force protection
 gem "secure_headers"     # CSP, HSTS, X-Frame-Options headers
 gem "dotenv-rails"       # keep secrets out of code
@@ -49,5 +51,8 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem "web-console"
+
+  # Preview outgoing mail in the browser instead of sending it [https://github.com/ryanb/letter_opener]
+  gem "letter_opener"
 end
 

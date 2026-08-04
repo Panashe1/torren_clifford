@@ -345,6 +345,111 @@ nav a:hover, .dropdown-toggle:hover { color: var(--light); }
   margin: 0 auto;
 }
 
+/* Honeypot — visually hidden from humans, still filled in by bots.
+   display:none is avoided because some bots skip those fields. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ── ADMIN ── */
+.admin-page {
+  max-width: 760px;
+  margin: 64px auto 96px;
+  padding: 0 40px;
+}
+
+.admin-page h1 {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 32px;
+}
+
+.admin-count {
+  color: var(--black);
+  margin-left: 6px;
+}
+
+.admin-enquiry {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.admin-enquiry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.admin-enquiry-subject {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.admin-enquiry-date {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--light);
+  white-space: nowrap;
+}
+
+.admin-enquiry-from {
+  font-size: 12px;
+  color: var(--mid);
+  margin-bottom: 14px;
+}
+
+.admin-enquiry-from a { color: var(--black); }
+
+.admin-enquiry-body {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--mid);
+  white-space: pre-wrap;
+}
+
+.admin-empty {
+  font-size: 13px;
+  color: var(--light);
+}
+
+@media (max-width: 600px) {
+  .admin-page { margin: 40px auto 64px; padding: 0 20px; }
+  .admin-enquiry-head { flex-direction: column; gap: 4px; }
+}
+
+/* flash messages */
+.form-flash {
+  max-width: 480px;
+  margin: 0 auto 28px;
+  padding: 14px 18px;
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-align: left;
+  border: 1px solid var(--border);
+}
+
+.form-flash--success {
+  border-color: var(--black);
+  color: var(--black);
+}
+
+.form-flash--error {
+  border-color: #c0392b;
+  color: #c0392b;
+}
+
 .contact-form input,
 .contact-form textarea {
   width: 100%;

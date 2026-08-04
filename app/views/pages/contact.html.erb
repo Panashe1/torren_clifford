@@ -4,11 +4,30 @@
   <h1>Contact</h1>
   <p>For commissions, licensing, or general enquiries.</p>
 
-  <form class="contact-form" action="#" method="post">
-    <input type="text"  name="name"    placeholder="Name"    required />
-    <input type="email" name="email"   placeholder="Email"   required />
-    <input type="text"  name="subject" placeholder="Subject" />
-    <textarea name="message" placeholder="Message" rows="5" required></textarea>
-    <button type="submit" class="btn">Send Message</button>
-  </form>
+  <% if flash[:notice] %>
+    <div class="form-flash form-flash--success"><%= flash[:notice] %></div>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <div class="form-flash form-flash--error"><%= flash[:alert] %></div>
+  <% end %>
+
+  <%= form_with model: (@enquiry || Enquiry.new),
+                url: enquiries_path,
+                scope: :enquiry,
+                class: "contact-form" do |f| %>
+
+    <%= f.text_field  :name,    placeholder: "Name",    required: true, autocomplete: "name" %>
+    <%= f.email_field :email,   placeholder: "Email",   required: true, autocomplete: "email" %>
+    <%= f.text_field  :subject, placeholder: "Subject" %>
+    <%= f.text_area   :message, placeholder: "Message", rows: 5, required: true %>
+
+    <%# Honeypot — hidden from humans, irresistible to bots. Not part of the model. %>
+    <div class="hp-field" aria-hidden="true">
+      <label for="company">Company</label>
+      <input type="text" name="company" id="company" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <%= f.submit "Send Message", class: "btn" %>
+  <% end %>
 </div>
